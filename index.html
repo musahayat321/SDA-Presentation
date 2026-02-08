@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Multi-Agent Research System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="animate-fade">
+            <div class="logo">RESEACH.AI</div>
+            <div id="connection-status" style="font-size: 0.8rem; color: var(--success);">● Backend Connected</div>
+        </header>
+
+        <section class="hero animate-fade">
+            <h1>Autonomous Academic Research</h1>
+            <p>Our multi-agent system discovers, summarizes, and identifies gaps in scientific literature while you
+                focus on the big ideas.</p>
+
+            <div class="search-box">
+                <input type="text" id="query-input" placeholder="e.g. Multimodal learning for vision-language tasks">
+                <select id="scope-select">
+                    <option value="narrow">Narrow (10 papers)</option>
+                    <option value="broad" selected>Broad (20 papers)</option>
+                    <option value="comprehensive">Comprehensive (50 papers)</option>
+                </select>
+                <button class="btn-primary" id="start-btn">Start Research</button>
+            </div>
+        </section>
+
+        <section id="status-section" class="status-container glass-card">
+            <h3 id="current-step">Initializing agents...</h3>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="step-indicator">
+                <span>Discovery</span>
+                <span>Summarization</span>
+                <span>Gap Analysis</span>
+                <span>Synthesis</span>
+            </div>
+        </section>
+
+        <section id="results-section" class="results-grid">
+            <div class="papers-column">
+                <h2 style="margin-bottom: 2rem;">Top Relevant Papers</h2>
+                <div id="papers-list" class="papers-list">
+                    <!-- Papers will be injected here -->
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="glass-card">
+                    <h2 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Research Landscape</h2>
+                    <div id="landscape-desc"
+                        style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
+                    </div>
+                    <div id="landscape-viz" class="viz-container">
+                        <!-- SVG/Canvas Viz goes here -->
+                    </div>
+                </div>
+
+                <div class="glass-card" style="text-align: center;">
+                    <button id="download-btn" class="btn-primary" style="width: 100%; margin-bottom: 1rem;">Download
+                        Full Report</button>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">PDF and Markdown exports available</p>
+                </div>
+
+                <div class="glass-card">
+                    <div id="gaps-list">
+                        <!-- Gaps will be injected here -->
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h2 style="margin-bottom: 1.5rem;">Emerging Trends</h2>
+                    <div id="trends-list">
+                        <!-- Trends will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal for Paper Details -->
+    <div id="paper-modal" class="modal">
+        <div class="modal-content glass-card animate-fade">
+            <span class="close-btn">&times;</span>
+            <div id="modal-meta" class="paper-meta"></div>
+            <h2 id="modal-title" style="margin-bottom: 1rem;"></h2>
+            <div class="modal-layout">
+                <div class="modal-sidebar">
+                    <div class="modal-section">
+                        <h3>Abstract</h3>
+                        <p id="modal-abstract" class="paper-abstract" style="font-size: 0.9rem; line-height: 1.5;"></p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>AI Research Summary</h3>
+                        <p id="modal-summary" class="paper-abstract" style="font-size: 0.9rem; line-height: 1.5;"></p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>Methodology</h3>
+                        <div id="modal-methodology"
+                            style="color: var(--accent-primary); font-weight: 600; font-size: 0.9rem;"></div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a id="modal-url" href="#" target="_blank" class="btn-primary"
+                            style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; width: 100%; justify-content: center; font-size: 0.9rem;">
+                            View on arXiv
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="modal-reader">
+                    <div id="modal-full-content" class="paper-full-text" style="margin: 0; max-width: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
